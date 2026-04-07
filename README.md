@@ -1,8 +1,8 @@
 # Chronoset Tools
 
-Chronoset is a premium suite of time, date, and clock utilities built for developers, remote workers, and power users. 
+Chronoset is a collection of practical time, date, and clock utilities designed to streamline common tasks for developers and remote workers.
 
-From an advanced DevOps cron expression visualizer, to a global multi-timezone overlap scheduler for remote teams, to a minimalist distraction-free Pomodoro timer-Chronoset is designed to replace your scattered tabs with a single, incredibly polished digital toolkit.
+From a DevOps cron expression visualizer, to a global timezone overlap scheduler for remote teams, to a distraction-free Pomodoro timer—Chronoset aims to replace your scattered browser tabs with a single, convenient digital toolkit.
 
 ## Features
 - **Time Calculator:** Add, subtract, and manipulate days/hours/minutes with precision. Includes Epoch translation and age calculators.
