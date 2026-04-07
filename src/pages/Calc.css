@@ -1,0 +1,315 @@
+.calc-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Card shared structure */
+.calc-card {
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.calc-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--c-border);
+  padding-bottom: 1.25rem;
+}
+
+.calc-card-header h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.calc-icon {
+  color: var(--c-accent-1);
+}
+
+.calc-badge {
+  margin-left: auto;
+  font-size: 0.8rem;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-full);
+  padding: 0.2rem 0.6rem;
+}
+
+.calc-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* ─── Duration Adder ─── */
+.duration-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.duration-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.op-select {
+  width: 64px;
+  font-size: 1.25rem;
+  text-align: center;
+  padding: 0.65rem 0.5rem;
+  font-weight: 700;
+}
+
+.dur-fields {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex: 1;
+}
+
+.dur-input {
+  width: 80px;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.dur-unit {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--c-text-muted);
+}
+
+.remove-btn {
+  color: var(--c-text-muted);
+  opacity: 0.4;
+  transition: opacity var(--trans-fast);
+}
+
+.remove-btn:hover {
+  opacity: 1;
+  color: var(--c-danger);
+}
+
+.dur-actions {
+  display: flex;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--c-border);
+}
+
+.calc-result {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--c-surface-hover);
+  border: 1px solid var(--c-accent-2);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.5rem;
+}
+
+.result-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--c-text-muted);
+  min-width: 40px;
+}
+
+.result-value {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--c-accent-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.result-sub {
+  font-size: 0.85rem;
+  margin-left: auto;
+}
+
+/* ─── Date Delta ─── */
+.delta-inputs {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.delta-arrow {
+  font-size: 1.5rem;
+  color: var(--c-text-muted);
+  padding-bottom: 0.75rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex: 1;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--c-text-muted);
+}
+
+.delta-results {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.delta-stat {
+  flex: 1;
+  min-width: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--c-surface-hover);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+
+.delta-num {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--c-accent-1);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.delta-small {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--c-text-muted);
+}
+
+.delta-label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ─── Progress Bars ─── */
+.progress-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.progress-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.progress-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.progress-period {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--c-text-main);
+  min-width: 60px;
+}
+
+.progress-sub {
+  font-size: 0.85rem;
+}
+
+.progress-pct {
+  margin-left: auto;
+  font-size: 1rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-track {
+  height: 12px;
+  background: var(--c-surface-hover);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 0.5s ease;
+}
+
+.progress-note {
+  font-size: 0.875rem;
+  font-style: italic;
+  text-align: center;
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--c-border);
+}
+
+@media (max-width: 640px) {
+  .duration-row {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .dur-fields {
+    flex-wrap: wrap;
+  }
+
+  .dur-input {
+    width: 64px;
+  }
+
+  .calc-result {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .result-sub {
+    margin-left: 0;
+  }
+
+  .delta-inputs {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .delta-arrow {
+    display: none;
+  }
+
+  .delta-stat {
+    min-width: unset;
+    padding: 1rem;
+  }
+
+  .delta-num {
+    font-size: 2rem;
+  }
+
+  .calc-card {
+    padding: 1.25rem;
+  }
+}

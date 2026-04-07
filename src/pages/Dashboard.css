@@ -1,0 +1,239 @@
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding-top: 1.5rem;
+}
+
+.dashboard-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.glance-section {
+  padding: 1.5rem;
+}
+
+.glance-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.glance-heading {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--c-text-main);
+  margin: 0;
+}
+
+.glance-add-btn {
+  color: var(--c-text-muted);
+  transition: color var(--trans-fast), transform var(--trans-fast);
+}
+
+.glance-add-btn:hover,
+.glance-add-active {
+  color: var(--c-accent-1);
+}
+
+.glance-add-row {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  align-items: center;
+}
+
+.glance-add-row .input-base {
+  flex: 1;
+  min-width: 0;
+}
+
+.glance-add-row .btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.glance-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.glance-card {
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  align-items: center;
+  transition: all var(--trans-fast);
+  position: relative;
+}
+
+.glance-card:hover {
+  background: var(--c-surface-hover);
+  border-color: var(--c-border-hover);
+  cursor: grab;
+}
+
+.glance-dragging {
+  opacity: 0.4;
+  cursor: grabbing;
+}
+
+.glance-drag-over {
+  border-color: var(--c-accent-1);
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.3);
+}
+
+.glance-remove {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  padding: 0.2rem;
+  background: none;
+  border: none;
+  color: var(--c-text-muted);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  line-height: 1;
+  opacity: 0;
+  transition: opacity var(--trans-fast), color var(--trans-fast);
+}
+
+.glance-card:hover .glance-remove {
+  opacity: 1;
+}
+
+.glance-remove:hover {
+  color: var(--c-danger);
+}
+
+.glance-location {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 500;
+  font-size: 0.85rem;
+  color: var(--c-accent-1);
+}
+
+.glance-time {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--c-text-main);
+}
+
+.glance-date {
+  font-size: 0.75rem;
+  color: var(--c-text-muted);
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.tool-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  padding: 2rem;
+  transition: all var(--trans-med);
+  border: 1px solid var(--c-border);
+  background: var(--c-surface-glass);
+  position: relative;
+  overflow: hidden;
+}
+
+.tool-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--c-border-hover);
+  box-shadow: var(--shadow-lg);
+  background: var(--c-surface-hover);
+}
+
+.tool-icon-wrapper {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: var(--radius-md);
+  display: inline-flex;
+  align-self: flex-start;
+}
+
+.tool-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--c-text-main);
+  margin-bottom: 0.5rem;
+}
+
+.tool-desc {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 2rem;
+  flex-grow: 1;
+}
+
+.tool-action {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--c-accent-1);
+  margin-top: auto;
+  opacity: 0.8;
+  transition: all var(--trans-fast);
+}
+
+.tool-card:hover .tool-action {
+  opacity: 1;
+  gap: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .tools-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .glance-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
+
+  /* On mobile, always show the remove button (no hover) */
+  .glance-remove {
+    opacity: 0.7;
+  }
+
+  /* Stack the add-row vertically on small screens */
+  .glance-add-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .glance-add-row .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .tool-card {
+    padding: 1.25rem;
+  }
+
+  .tool-icon-wrapper {
+    margin-bottom: 1rem;
+  }
+
+  .tool-desc {
+    margin-bottom: 1rem;
+  }
+}
+
