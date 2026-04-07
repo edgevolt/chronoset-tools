@@ -7,6 +7,18 @@
   width: 100%;
 }
 
+.scheduler-layout .settings-panel {
+  max-width: 100%;
+}
+
+.scheduler-layout .settings-grid {
+  flex-wrap: wrap;
+}
+
+.scheduler-layout .setting-item {
+  min-width: 140px;
+}
+
 /* Date navigation bar */
 .date-nav {
   display: flex;
