@@ -13,7 +13,14 @@ const Timezone = () => {
   const { timezones, addTimezone, removeTimezone, reorderTimezone } = useTimezones();
   
   const [tzSearch, setTzSearch] = useState('');
+  const [showDropdown, setShowDropdown] = useState(false);
   const [hoveredCol, setHoveredCol] = useState(null);
+
+  const filteredOptions = useMemo(() => {
+    if (!tzSearch.trim()) return [];
+    const lower = tzSearch.toLowerCase();
+    return ALL_TIMEZONES.filter(tz => tz.toLowerCase().includes(lower)).slice(0, 6);
+  }, [tzSearch]);
   const [lockedCol, setLockedCol] = useState(null);
 
   // Drag-to-reorder state
@@ -268,20 +275,41 @@ const Timezone = () => {
 
       <div className="control-panel glass-panel">
         <div className="input-group search-group">
-          <input 
-            type="text"
-            className="input-base"
-            list="tz-options"
-            value={tzSearch}
-            onChange={(e) => setTzSearch(e.target.value)}
-            placeholder="City or timezone (e.g. Tokyo, Europe/London)..."
-            onKeyDown={(e) => e.key === 'Enter' && handleAddSubmit()}
-          />
-          <datalist id="tz-options">
-            {ALL_TIMEZONES.map(tz => (
-              <option key={tz} value={tz}>{tz.replace(/_/g, ' ')}</option>
-            ))}
-          </datalist>
+          <div style={{ display: 'flex', flex: 1, position: 'relative' }}>
+            <input 
+              type="text"
+              className="input-base"
+              style={{ width: '100%' }}
+              value={tzSearch}
+              onChange={(e) => { setTzSearch(e.target.value); setShowDropdown(true); }}
+              onFocus={() => setShowDropdown(true)}
+              onBlur={() => setShowDropdown(false)}
+              placeholder="City or timezone (e.g. Tokyo, Europe/London)..."
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  setShowDropdown(false);
+                  handleAddSubmit();
+                }
+              }}
+            />
+            {showDropdown && filteredOptions.length > 0 && (
+              <ul className="tz-autocomplete">
+                {filteredOptions.map(tz => (
+                  <li 
+                    key={tz} 
+                    onMouseDown={(e) => {
+                      e.preventDefault();
+                      addTimezone(tz);
+                      setTzSearch('');
+                      setShowDropdown(false);
+                    }}
+                  >
+                    {tz.replace(/_/g, ' ')}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
           <button className="btn btn-primary" onClick={handleAddSubmit}>
             <Plus size={18} /> Add
           </button>
