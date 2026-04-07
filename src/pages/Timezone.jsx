@@ -33,6 +33,7 @@ const Timezone = () => {
   // Business days: 1=Mon, 2=Tue, 3=Wed, 4=Thu, 5=Fri, 6=Sat, 7=Sun (Luxon weekday)
   const [bizDays, setBizDays] = useState([1, 2, 3, 4, 5]);
   const [use12h, setUse12h] = useState(() => localStorage.getItem('chronoset_12h') === 'true');
+  const [meetingDuration, setMeetingDuration] = useState(2);
 
   const toggleBizDay = (day) => {
     setBizDays(prev =>
@@ -122,22 +123,21 @@ const Timezone = () => {
     let bestScore = -Infinity;
     let bestStartIdx = null;
 
-    for (let i = 0; i < 23; i++) {
+    for (let i = 0; i <= 24 - meetingDuration; i++) {
       let windowScore = 0;
       let valid = true;
 
       for (const tz of timezones) {
-        const h1 = baseDate.plus({ hours: i }).setZone(tz);
-        const h2 = baseDate.plus({ hours: i + 1 }).setZone(tz);
-        
-        const score1 = getHourPoints(h1.hour, h1.weekday);
-        const score2 = getHourPoints(h2.hour, h2.weekday);
-        
-        if (score1 < 0 || score2 < 0) {
-          valid = false;
-          break;
+        for (let j = 0; j < meetingDuration; j++) {
+          const h = baseDate.plus({ hours: i + j }).setZone(tz);
+          const score = getHourPoints(h.hour, h.weekday);
+          if (score < 0) {
+            valid = false;
+            break;
+          }
+          windowScore += score;
         }
-        windowScore += score1 + score2;
+        if (!valid) break;
       }
 
       if (valid && windowScore > bestScore) {
@@ -147,10 +147,10 @@ const Timezone = () => {
     }
 
     if (bestStartIdx !== null) {
-      setCalculatedWindow([bestStartIdx, bestStartIdx + 1]);
+      setCalculatedWindow([bestStartIdx, bestStartIdx + meetingDuration - 1]);
       setLockedCol(bestStartIdx);
     } else {
-      alert("No contiguous 2-hour window found where everyone is awake.");
+      alert(`No contiguous ${meetingDuration}-hour window found where everyone is awake.`);
       setCalculatedWindow(null);
     }
   };
@@ -176,7 +176,7 @@ const Timezone = () => {
   
   // Is this specific hour block in the calculated window?
   const isInMeetingWindow = (hourIndex) => {
-    return calculatedWindow && (calculatedWindow[0] === hourIndex || calculatedWindow[1] === hourIndex);
+    return calculatedWindow && (hourIndex >= calculatedWindow[0] && hourIndex <= calculatedWindow[1]);
   };
 
   return (
@@ -187,7 +187,7 @@ const Timezone = () => {
           <p className="text-muted">Find optimal meeting times globally. Track holidays and calculate best alignment windows.</p>
         </div>
         <div className="header-actions">
-          <button className="btn btn-secondary" onClick={findMeetingWindow} title="Auto-Find Best 2hr Meeting">
+          <button className="btn btn-secondary" onClick={findMeetingWindow} title={`Auto-Find Best ${meetingDuration}hr Meeting`}>
             <Sparkles size={18} /> Find Window
           </button>
           <button className={`btn ${showHolidays ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setShowHolidays(!showHolidays)} title="Toggle Holidays">
@@ -267,6 +267,18 @@ const Timezone = () => {
                   className={`toggle-btn ${use12h ? 'toggle-btn-active' : ''}`}
                   onClick={() => toggle12h(true)}
                 >12h AM/PM</button>
+              </div>
+            </div>
+            <div className="setting-item">
+              <label>Duration</label>
+              <div className="toggle-group">
+                {[1, 2, 3].map(h => (
+                  <button
+                    key={h}
+                    className={`toggle-btn ${meetingDuration === h ? 'toggle-btn-active' : ''}`}
+                    onClick={() => { setMeetingDuration(h); setCalculatedWindow(null); }}
+                  >{h}hr</button>
+                ))}
               </div>
             </div>
           </div>
