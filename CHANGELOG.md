@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.2] - 2026-12-21
+### Security
+- Security headers via `public/_headers`, served on every page by Cloudflare: a Content Security Policy that only allows the site's own files plus Google Fonts, HSTS, clickjacking protection (`frame-ancestors 'none'`, `X-Frame-Options: DENY`), `nosniff`, a strict referrer policy, a Permissions Policy that disables camera, microphone and location, and `Cross-Origin-Opener-Policy`.
+
+### Changed
+- Built JS and CSS files in `/assets/` are now cached long-term (`immutable`); their filenames change on every build, so updates still show up right away.
+
+### Fixed
+- Global Scheduler: the Add button now sits beside the city search box instead of wrapping below it, and the search panel has padding consistent with the other panels.
+
 ## [1.0.1] - 2026-12-21
 ### Added
 - Cloudflare Workers hosting as the `getstat-chronoset` worker (static assets with SPA routing), served at https://chronoset.getstat.dev and on `workers.dev`. Pushes to `main` deploy automatically via Workers Builds.

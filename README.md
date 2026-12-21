@@ -42,6 +42,8 @@ Chronoset is hosted on Cloudflare Workers (static assets, SPA routing) as the `g
 
 Pushes to `main` build and deploy automatically via Cloudflare Workers Builds. To deploy manually, run `npx wrangler login` once, then `npm run deploy`. To preview the production build locally on the Workers runtime, run `npm run cf:dev`.
 
+Security headers (Content Security Policy, HSTS, etc.) and asset caching rules live in `public/_headers`, which Vite copies into the build. If you add a new external resource (fonts, scripts, APIs), allow its host in the Content Security Policy there or the browser will block it.
+
 No account IDs, tokens, or secrets are stored in this repo. If a secret is ever needed, use `wrangler secret put` or a local `.dev.vars` file (gitignored).
 
 ## Tech Stack
